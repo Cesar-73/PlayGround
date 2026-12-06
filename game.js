@@ -137,6 +137,29 @@ registrationForm.addEventListener('submit', (event) => {
   status.classList.remove('is-error');
   status.classList.add('is-success');
 
+  const maxScore = questions.length * 3;
+  const ratio = totalScore / maxScore;
+  let scoreMessage;
+  let verse;
+
+  if (ratio >= .8) {
+    scoreMessage = '¡Excelente! Tu conocimiento bíblico refleja una fe viva y un corazón dispuesto a seguir creciendo.';
+    verse = '“Mas el que persiste en la ley perfecta, de la libertad, y persevera en ella... éste será bienaventurado en lo que hace.”<span> — Santiago 1:25</span>';
+  } else if (ratio >= .5) {
+    scoreMessage = '¡Muy bien! Vas por buen camino; sigue leyendo la Palabra y alimentando tu fe cada día.';
+    verse = '“Así que la fe es por el oír, y el oír, por la palabra de Dios.”<span> — Romanos 10:17</span>';
+  } else {
+    scoreMessage = 'Gracias por participar. Cada respuesta es una nueva oportunidad para conocer más a Dios y crecer en su amor.';
+    verse = '“Creced en la gracia y el conocimiento de nuestro Señor y Salvador Jesucristo.”<span> — 2 Pedro 3:18</span>';
+  }
+
+  const finalResult = document.querySelector('#final-result');
+  document.querySelector('#final-result-score').textContent = String(totalScore);
+  document.querySelector('#final-result-max').textContent = String(maxScore);
+  document.querySelector('#final-result-message').textContent = scoreMessage;
+  document.querySelector('#final-result-verse').innerHTML = verse;
+  finalResult.hidden = false;
+
   const submitButton = registrationForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   submitButton.textContent = 'Registrado ✓';
