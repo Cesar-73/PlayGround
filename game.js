@@ -41,7 +41,7 @@ let locked = false;
 let selectedAnswerPoints = null;
 let timerId = null;
 let advanceTimeoutId = null;
-let timeLeft = 15;
+let timeLeft = 20;
 
 function clearQuestionTimer() {
   if (timerId !== null) {
@@ -63,7 +63,7 @@ function advanceQuestion() {
 
 function startQuestionTimer() {
   clearQuestionTimer();
-  timeLeft = 15;
+  timeLeft = 20;
   const timerSeconds = document.querySelector('#timer-seconds');
   const timer = document.querySelector('#question-timer');
   timerSeconds.textContent = String(timeLeft);
