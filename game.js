@@ -24,9 +24,9 @@ const screens = {
   results: document.querySelector('#results')
 };
 const startButton = document.querySelector('#start-button');
-const restartButton = document.querySelector('#restart-button');
 const answers = document.querySelector('#answers');
 const feedback = document.querySelector('#answer-feedback');
+const registrationForm = document.querySelector('#registration-form');
 let questionIndex = 0;
 let totalScore = 0;
 let locked = false;
@@ -44,7 +44,6 @@ function startGame() {
   questionIndex = 0;
   totalScore = 0;
   locked = false;
-  document.querySelector('#live-score').textContent = '0';
   showScreen('quiz');
   renderQuestion();
 }
@@ -68,7 +67,7 @@ function renderQuestion() {
     const button = document.createElement('button');
     button.className = 'answer-button';
     button.type = 'button';
-    button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span class="answer-label"></span><span class="answer-points">${points} ${points === 1 ? 'PUNTO' : 'PUNTOS'}</span>`;
+    button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span class="answer-label"></span>`;
     button.querySelector('.answer-label').textContent = label;
     button.addEventListener('click', () => chooseAnswer(button, points));
     answers.append(button);
@@ -79,12 +78,11 @@ function chooseAnswer(selected, points) {
   if (locked) return;
   locked = true;
   totalScore += points;
-  document.querySelector('#live-score').textContent = String(totalScore);
   document.querySelectorAll('.answer-button').forEach(button => { button.disabled = true; });
-  selected.classList.add(points === 3 ? 'selected-high' : points === 1 ? 'selected-mid' : 'selected-low');
+  selected.classList.add('selected-answer');
 
   const message = document.createElement('span');
-  message.textContent = points === 3 ? '¡Excelente! +3 puntos' : points === 1 ? '¡Bien! +1 punto' : '¡Gracias por responder! +0 puntos';
+  message.textContent = 'Respuesta guardada';
   const next = document.createElement('button');
   next.type = 'button';
   next.textContent = questionIndex === questions.length - 1 ? 'Ver resultado →' : 'Siguiente →';
@@ -105,12 +103,47 @@ function showResults() {
     : ratio >= .5
       ? '¡Buen trabajo! Cada respuesta es una oportunidad para seguir creciendo en la fe.'
       : 'Gracias por jugar. Sigue acercándote a la Palabra: la llama de la fe crece cada día.';
-  document.querySelector('#final-score').textContent = String(totalScore);
-  document.querySelector('#max-score').textContent = String(maxScore);
   document.querySelector('#result-message').textContent = message;
-  document.querySelector('#result-meter-fill').style.width = `${Math.round(ratio * 100)}%`;
   showScreen('results');
 }
 
 startButton.addEventListener('click', startGame);
-restartButton.addEventListener('click', startGame);
+
+registrationForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  if (!registrationForm.reportValidity()) return;
+
+  const data = new FormData(registrationForm);
+  const participant = data.get('name').trim();
+  const church = data.get('church').trim();
+
+  if (!participant || !church) {
+    const status = document.querySelector('#registration-status');
+    status.textContent = 'Por favor, completa ambos campos.';
+    status.hidden = false;
+    status.classList.add('is-error');
+    return;
+  }
+
+  const status = document.querySelector('#registration-status');
+  status.textContent = `¡Gracias, ${participant}! Tu participación fue registrada.`;
+  status.hidden = false;
+  status.classList.remove('is-error');
+  status.classList.add('is-success');
+
+  const submitButton = registrationForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = 'Registrado ✓';
+  registrationForm.querySelectorAll('input').forEach((input) => { input.disabled = true; });
+
+  try {
+    localStorage.setItem('fire-bones-registration', JSON.stringify({
+      name: participant,
+      church,
+      registeredAt: new Date().toISOString()
+    }));
+  } catch (_) {
+    // El registro sigue confirmado en pantalla si el almacenamiento no está disponible.
+  }
+});

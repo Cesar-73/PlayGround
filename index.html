@@ -50,7 +50,6 @@
     <section class="screen quiz-screen" id="quiz" aria-labelledby="question-text" hidden>
       <div class="quiz-heading">
         <p class="eyebrow"><span></span> FUEGO EN MIS HUESOS</p>
-        <div class="score-pill"><span class="sparkle">✦</span> <span id="live-score">0</span> <small>PTS</small></div>
       </div>
       <div class="progress-row"><span id="question-count">PREGUNTA 01 <i>/ 17</i></span><span id="progress-percent">6%</span></div>
       <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
@@ -72,10 +71,16 @@
       <p class="eyebrow"><span></span> TU RECORRIDO DE FE</p>
       <h2 id="results-title">¡La llama sigue <em>viva!</em></h2>
       <p class="result-message" id="result-message"></p>
-      <div class="final-score"><strong id="final-score">0</strong><span>de <b id="max-score">51</b> puntos</span></div>
-      <div class="result-meter"><div id="result-meter-fill"></div></div>
       <div class="screenshot-reminder"><span class="camera-icon" aria-hidden="true">▣</span><p><strong>¡No olvides tomar una captura de pantalla!</strong><br>Guarda tu resultado y compártelo con tu comunidad.</p></div>
-      <button class="primary-button restart-button" id="restart-button">Jugar de nuevo <span aria-hidden="true">↻</span></button>
+      <form class="registration-form" id="registration-form">
+        <p class="registration-title">Registra tu participación</p>
+        <label for="participant-name">Nombre</label>
+        <input id="participant-name" name="name" type="text" autocomplete="name" placeholder="Escribe tu nombre" required maxlength="80">
+        <label for="church-name">Nombre de su Iglesia</label>
+        <input id="church-name" name="church" type="text" placeholder="Escribe el nombre de tu iglesia" required maxlength="120">
+        <button class="primary-button registration-button" type="submit">Registrar <span aria-hidden="true">→</span></button>
+        <p class="registration-status" id="registration-status" role="status" aria-live="polite" hidden></p>
+      </form>
       <p class="closing-verse">“El amor de Dios ha sido derramado en nuestros corazones.” <span>ROMANOS 5:5</span></p>
     </section>
     <footer class="site-footer"><span>♥</span> CREADO CON AMOR Y PROPÓSITO <span>♥</span></footer>
