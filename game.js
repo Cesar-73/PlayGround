@@ -18,8 +18,6 @@ const questions = [
   { category: 'RETO · LA PALABRA', text: '¿En qué isla recibió Juan la visión que escribió en Apocalipsis?', options: [['Patmos', 3], ['Creta', 1], ['Chipre', 0]] },
   { category: 'FÁCIL · LA PALABRA', text: '¿Quién fue el primer hombre creado por Dios?', options: [['Adán', 3], ['Abel', 1], ['Moisés', 0]] },
   { category: 'FÁCIL · LA PALABRA', text: '¿Cómo se llamaba la madre de Jesús?', options: [['María', 3], ['Marta', 1], ['Rut', 0]] },
-  { category: 'FÁCIL · LA PALABRA', text: '¿Qué gigante derrotó el joven David?', options: [['Goliat', 3], ['Saúl', 1], ['Sansón', 0]] },
-  { category: 'FÁCIL · LA PALABRA', text: '¿Cuál es el primer libro de la Biblia?', options: [['Génesis', 3], ['Éxodo', 1], ['Salmos', 0]] },
   { category: 'LA PALABRA', text: '¿Cuántos capítulos tiene el libro de Isaías?', options: [['66', 3], ['52', 1], ['40', 0]] }
 ];
 
