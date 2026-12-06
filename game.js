@@ -194,7 +194,10 @@ registrationForm.addEventListener('submit', (event) => {
   let scoreMessage;
   let verse;
 
-  if (ratio >= .8) {
+  if (totalScore === maxScore) {
+    scoreMessage = 'Dios te ama y tiene un propósito especial para ti.';
+    verse = '“Mas el que persiste en la ley perfecta, de la libertad, y persevera en ella... éste será bienaventurado en lo que hace.”<span> — Santiago 1:25</span>';
+  } else if (ratio >= .8) {
     scoreMessage = '¡Excelente! Tu conocimiento bíblico refleja una fe viva y un corazón dispuesto a seguir creciendo.';
     verse = '“Mas el que persiste en la ley perfecta, de la libertad, y persevera en ella... éste será bienaventurado en lo que hace.”<span> — Santiago 1:25</span>';
   } else if (ratio >= .5) {
