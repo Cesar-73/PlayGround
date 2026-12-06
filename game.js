@@ -35,6 +35,7 @@ const registrationForm = document.querySelector('#registration-form');
 let questionIndex = 0;
 let totalScore = 0;
 let locked = false;
+let selectedAnswerPoints = null;
 let timerId = null;
 let advanceTimeoutId = null;
 let timeLeft = 15;
@@ -121,12 +122,14 @@ function renderQuestion() {
   feedback.hidden = true;
   feedback.replaceChildren();
   locked = false;
+  selectedAnswerPoints = null;
   startQuestionTimer();
 
   question.options.forEach(([label, points], index) => {
     const button = document.createElement('button');
     button.className = 'answer-button';
     button.type = 'button';
+    button.setAttribute('aria-pressed', 'false');
     button.innerHTML = `<span class="answer-letter">${String.fromCharCode(65 + index)}</span><span class="answer-label"></span>`;
     button.querySelector('.answer-label').textContent = label;
     button.addEventListener('click', () => chooseAnswer(button, points));
@@ -136,19 +139,26 @@ function renderQuestion() {
 
 function chooseAnswer(selected, points) {
   if (locked) return;
-  locked = true;
-  clearQuestionTimer();
+
+  if (selectedAnswerPoints !== null) totalScore -= selectedAnswerPoints;
+  selectedAnswerPoints = points;
   totalScore += points;
-  document.querySelectorAll('.answer-button').forEach(button => { button.disabled = true; });
-  selected.classList.add('selected-answer');
+
+  document.querySelectorAll('.answer-button').forEach((button) => {
+    const isSelected = button === selected;
+    button.classList.toggle('selected-high', isSelected && points === 3);
+    button.classList.toggle('selected-mid', isSelected && points === 1);
+    button.classList.toggle('selected-low', isSelected && points === 0);
+    button.setAttribute('aria-pressed', String(isSelected));
+  });
 
   const message = document.createElement('span');
-  message.textContent = 'Respuesta guardada';
+  message.textContent = 'Respuesta seleccionada. Puedes cambiarla antes de continuar.';
   const next = document.createElement('button');
   next.type = 'button';
   next.textContent = questionIndex === questions.length - 1 ? 'Ver resultado →' : 'Siguiente →';
   next.addEventListener('click', advanceQuestion);
-  feedback.append(message, next);
+  feedback.replaceChildren(message, next);
   feedback.hidden = false;
 }
 
