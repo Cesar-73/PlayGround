@@ -18,7 +18,12 @@ const questions = [
   { category: 'RETO · LA PALABRA', text: '¿En qué isla recibió Juan la visión que escribió en Apocalipsis?', options: [['Patmos', 3], ['Creta', 1], ['Chipre', 0]] },
   { category: 'FÁCIL · LA PALABRA', text: '¿Quién fue el primer hombre creado por Dios?', options: [['Adán', 3], ['Abel', 1], ['Moisés', 0]] },
   { category: 'FÁCIL · LA PALABRA', text: '¿Cómo se llamaba la madre de Jesús?', options: [['María', 3], ['Marta', 1], ['Rut', 0]] },
-  { category: 'LA PALABRA', text: '¿Cuántos capítulos tiene el libro de Isaías?', options: [['66', 3], ['52', 1], ['40', 0]] }
+  { category: 'LA PALABRA', text: '¿Cuántos capítulos tiene el libro de Isaías?', options: [['66', 3], ['52', 1], ['40', 0]] },
+  { category: 'IGLESIA EL SHADDAI', text: '¿Cuáles fueron los tres talleres que se dieron?', options: [['La fe, ansiedad y adicciones', 1], ['El perdón, el temor y la ansiedad, adicciones', 3], ['Ambiciones, perdón de Dios y amor sin ansiedad', 0]] },
+  { category: 'IGLESIA EL SHADDAI', text: '¿Entendiste la obra de teatro de los miembros de El Shaddai? ¿De qué trató?', options: [['Sobre la violencia doméstica', 0], ['Cómo nos ataca el pecado y volver al amor de Jesús', 3], ['Sobre el poder de Dios para resolver nuestros problemas', 1]] },
+  { category: 'IGLESIA EL SHADDAI', text: '¿Dios habló a tu vida?', options: [['Sí', 3], ['No', 0], ['Un poco sí', 1]] },
+  { category: 'IGLESIA EL SHADDAI', text: '¿Volverás a ir a eventos de Iglesia El Shaddai?', options: [['Siempre', 3], ['Nunca', 0], ['Tal vez', 1]] },
+  { category: 'LA PALABRA', text: '¿Cuál de estos son atributos de Dios?', options: [['Amor, santo y todopoderoso', 3], ['Bueno, cambiante y omnipresente', 1], ['Increíble, poderoso y milagroso', 0]] }
 ];
 
 const screens = {
