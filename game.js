@@ -15,7 +15,12 @@ const questions = [
   { category: 'FÁCIL · LA PALABRA', text: '¿Cuántos discípulos escogió Jesús?', options: [['12', 3], ['10', 1], ['7', 0]] },
   { category: 'FÁCIL · LA PALABRA', text: '¿Qué alimento multiplicó Jesús para alimentar a la multitud?', options: [['Uvas y queso', 0], ['Trigo y agua', 1], ['Panes y peces', 3]] },
   { category: 'RETO · LA PALABRA', text: '¿Qué profeta fue tragado por un gran pez?', options: [['Elías', 1], ['Jonás', 3], ['Isaías', 0]] },
-  { category: 'RETO · LA PALABRA', text: '¿En qué isla recibió Juan la visión que escribió en Apocalipsis?', options: [['Patmos', 3], ['Creta', 1], ['Chipre', 0]] }
+  { category: 'RETO · LA PALABRA', text: '¿En qué isla recibió Juan la visión que escribió en Apocalipsis?', options: [['Patmos', 3], ['Creta', 1], ['Chipre', 0]] },
+  { category: 'FÁCIL · LA PALABRA', text: '¿Quién fue el primer hombre creado por Dios?', options: [['Adán', 3], ['Abel', 1], ['Moisés', 0]] },
+  { category: 'FÁCIL · LA PALABRA', text: '¿Cómo se llamaba la madre de Jesús?', options: [['María', 3], ['Marta', 1], ['Rut', 0]] },
+  { category: 'FÁCIL · LA PALABRA', text: '¿Dónde nació Jesús?', options: [['Belén', 3], ['Nazaret', 1], ['Jerusalén', 0]] },
+  { category: 'FÁCIL · LA PALABRA', text: '¿Qué gigante derrotó el joven David?', options: [['Goliat', 3], ['Saúl', 1], ['Sansón', 0]] },
+  { category: 'FÁCIL · LA PALABRA', text: '¿Cuál es el primer libro de la Biblia?', options: [['Génesis', 3], ['Éxodo', 1], ['Salmos', 0]] }
 ];
 
 const screens = {
