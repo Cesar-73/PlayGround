@@ -35,8 +35,62 @@ const registrationForm = document.querySelector('#registration-form');
 let questionIndex = 0;
 let totalScore = 0;
 let locked = false;
+let timerId = null;
+let advanceTimeoutId = null;
+let timeLeft = 15;
+
+function clearQuestionTimer() {
+  if (timerId !== null) {
+    clearInterval(timerId);
+    timerId = null;
+  }
+  if (advanceTimeoutId !== null) {
+    clearTimeout(advanceTimeoutId);
+    advanceTimeoutId = null;
+  }
+}
+
+function advanceQuestion() {
+  clearQuestionTimer();
+  questionIndex += 1;
+  if (questionIndex >= questions.length) showResults();
+  else renderQuestion();
+}
+
+function startQuestionTimer() {
+  clearQuestionTimer();
+  timeLeft = 15;
+  const timerSeconds = document.querySelector('#timer-seconds');
+  const timer = document.querySelector('#question-timer');
+  timerSeconds.textContent = String(timeLeft);
+  timer.classList.remove('timer-warning');
+
+  timerId = setInterval(() => {
+    if (locked) return;
+    timeLeft -= 1;
+    timerSeconds.textContent = String(Math.max(timeLeft, 0));
+
+    if (timeLeft <= 5) timer.classList.add('timer-warning');
+
+    if (timeLeft <= 0) {
+      clearQuestionTimer();
+      locked = true;
+      document.querySelectorAll('.answer-button').forEach((button) => { button.disabled = true; });
+      const message = document.createElement('span');
+      message.textContent = 'Tiempo agotado';
+      feedback.replaceChildren(message);
+      feedback.hidden = false;
+
+      advanceTimeoutId = setTimeout(() => {
+        advanceTimeoutId = null;
+        advanceQuestion();
+      }, 1200);
+    }
+  }, 1000);
+}
 
 function showScreen(name) {
+  if (name !== 'quiz') clearQuestionTimer();
   Object.entries(screens).forEach(([key, screen]) => {
     const active = key === name;
     screen.hidden = !active;
@@ -67,6 +121,7 @@ function renderQuestion() {
   feedback.hidden = true;
   feedback.replaceChildren();
   locked = false;
+  startQuestionTimer();
 
   question.options.forEach(([label, points], index) => {
     const button = document.createElement('button');
@@ -82,6 +137,7 @@ function renderQuestion() {
 function chooseAnswer(selected, points) {
   if (locked) return;
   locked = true;
+  clearQuestionTimer();
   totalScore += points;
   document.querySelectorAll('.answer-button').forEach(button => { button.disabled = true; });
   selected.classList.add('selected-answer');
@@ -91,11 +147,7 @@ function chooseAnswer(selected, points) {
   const next = document.createElement('button');
   next.type = 'button';
   next.textContent = questionIndex === questions.length - 1 ? 'Ver resultado →' : 'Siguiente →';
-  next.addEventListener('click', () => {
-    questionIndex += 1;
-    if (questionIndex >= questions.length) showResults();
-    else renderQuestion();
-  });
+  next.addEventListener('click', advanceQuestion);
   feedback.append(message, next);
   feedback.hidden = false;
 }
